@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ironclad Equipment | Industrial Machinery &amp; Parts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { overflow-x:hidden; }
+body { font-family:'IBM Plex Sans',sans-serif; background:#0c0c0c; color:#e5e5e5; line-height:1.6; overflow-x:hidden; width:100%; }
+img { max-width:100%; height:auto; display:block; }
+img[src=""], img:not([src]) { opacity:0; }
+
+header {
+  background:#0c0c0c;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid #262626;
+  width:100%;
+}
+.header-main {
+  max-width:1400px;
+  margin:0 auto;
+  padding:18px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+}
+.logo {
+  font-family:'Rajdhani',sans-serif;
+  font-size:26px;
+  font-weight:700;
+  color:#fbbf24;
+  letter-spacing:2px;
+}
+.nav-links { list-style:none; display:flex; gap:32px; }
+.nav-links a {
+  color:#a3a3a3;
+  text-decoration:none;
+  font-weight:500;
+  font-size:14px;
+  letter-spacing:0.5px;
+  transition:color .3s;
+}
+.nav-links a:hover { color:#fbbf24; }
+.btn-primary {
+  padding:10px 22px;
+  background:#fbbf24;
+  color:#0c0c0c;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .3s;
+  display:inline-block;
+  font-size:13px;
+  font-family:'IBM Plex Sans',sans-serif;
+  letter-spacing:0.5px;
+}
+.btn-primary:hover { background:#f59e0b; color:white; transform:translateY(-2px); }
+.mobile-menu-toggle {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  padding:5px;
+}
+.mobile-menu-toggle span { width:24px; height:2px; background:#fbbf24; transition:.3s; }
+
+.hero-dark {
+  padding:80px 40px 60px;
+  background:linear-gradient(180deg, #171717 0%, #0c0c0c 100%);
+  width:100%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-dark::before {
+  content:'';
+  position:absolute;
+  bottom:0;
+  right:0;
+  width:60%;
+  height:80%;
+  background:url("https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80") center/cover no-repeat;
+  opacity:0.12;
+  z-index:0;
+}
+.hero-dark-inner {
+  max-width:1400px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.hero-dark h1 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:48px;
+  font-weight:700;
+  color:white;
+  letter-spacing:2px;
+  margin-bottom:20px;
+  line-height:1.2;
+}
+.hero-dark .tag {
+  display:inline-block;
+  padding:6px 14px;
+  background:rgba(251,191,36,0.2);
+  color:#fbbf24;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+  margin-bottom:16px;
+}
+.hero-dark p {
+  font-size:17px;
+  color:#a3a3a3;
+  margin-bottom:32px;
+  max-width:480px;
+}
+.hero-dark .btn-primary { margin-right:12px; }
+.hero-dark-img {
+  position:relative;
+  border:2px solid #262626;
+  overflow:hidden;
+}
+.hero-dark-img img { width:100%; height:340px; object-fit:cover; }
+
+.equipment-catalog {
+  padding:80px 40px;
+  width:100%;
+  background:#0c0c0c;
+}
+.catalog-header {
+  max-width:1400px;
+  margin:0 auto 50px;
+  text-align:center;
+}
+.catalog-header h2 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:42px;
+  font-weight:700;
+  color:white;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+.catalog-header p { font-size:16px; color:#737373; }
+.catalog-grid {
+  max-width:1400px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.equip-card {
+  background:#171717;
+  border:1px solid #262626;
+  overflow:hidden;
+  transition:all .3s;
+}
+.equip-card:hover {
+  border-color:#fbbf24;
+  box-shadow:0 8px 32px rgba(251,191,36,0.1);
+  transform:translateY(-4px);
+}
+.equip-card-img {
+  width:100%;
+  height:220px;
+  background:center/cover no-repeat;
+}
+.equip-card:nth-child(1) .equip-card-img { background-image:url("https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80"); }
+.equip-card:nth-child(2) .equip-card-img { background-image:url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80"); }
+.equip-card:nth-child(3) .equip-card-img { background-image:url("https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80"); }
+.equip-card:nth-child(4) .equip-card-img { background-image:url("https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=600&q=80"); }
+.equip-card:nth-child(5) .equip-card-img { background-image:url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"); }
+.equip-card:nth-child(6) .equip-card-img { background-image:url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"); }
+.equip-card-body {
+  padding:24px;
+  border-top:1px solid #262626;
+}
+.equip-card h3 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:22px;
+  font-weight:700;
+  color:white;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+.equip-card p { font-size:14px; color:#737373; margin-bottom:16px; line-height:1.5; }
+.equip-specs {
+  list-style:none;
+  font-size:13px;
+  color:#a3a3a3;
+}
+.equip-specs li {
+  padding:6px 0;
+  border-bottom:1px solid #262626;
+  display:flex;
+  justify-content:space-between;
+}
+.equip-specs li:last-child { border-bottom:none; }
+.equip-specs .label { color:#737373; }
+.equip-specs .value { color:#fbbf24; font-weight:600; }
+
+.brands-strip {
+  padding:50px 40px;
+  background:#171717;
+  border-top:1px solid #262626;
+  width:100%;
+}
+.brands-inner {
+  max-width:1200px;
+  margin:0 auto;
+  text-align:center;
+}
+.brands-inner h3 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:20px;
+  font-weight:600;
+  color:#737373;
+  letter-spacing:1px;
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+.brands-logos {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:32px;
+  align-items:center;
+}
+.brand-pill {
+  padding:10px 24px;
+  background:#262626;
+  color:#a3a3a3;
+  font-size:14px;
+  font-weight:500;
+  border-radius:4px;
+}
+.brand-pill:hover { color:#fbbf24; }
+
+.why-ironclad {
+  padding:80px 40px;
+  background:#171717;
+  border-top:1px solid #262626;
+  width:100%;
+}
+.why-ironclad-inner {
+  max-width:1200px;
+  margin:0 auto;
+}
+.why-ironclad h2 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:38px;
+  font-weight:700;
+  color:white;
+  letter-spacing:2px;
+  margin-bottom:44px;
+  text-align:center;
+}
+.why-grid-dark {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.why-card-dark {
+  background:#262626;
+  padding:32px 28px;
+  border:1px solid #404040;
+  transition:all .3s;
+}
+.why-card-dark:hover { border-color:#fbbf24; box-shadow:0 8px 24px rgba(251,191,36,0.08); }
+.why-card-dark h3 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:22px;
+  font-weight:600;
+  color:#fbbf24;
+  margin-bottom:12px;
+  letter-spacing:1px;
+}
+.why-card-dark p { font-size:14px; color:#a3a3a3; line-height:1.6; }
+
+.quick-ship {
+  padding:50px 40px;
+  background:#262626;
+  border-top:1px solid #404040;
+  width:100%;
+}
+.quick-ship-inner {
+  max-width:1000px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+.quick-ship h3 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:28px;
+  font-weight:700;
+  color:white;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+.quick-ship p { font-size:15px; color:#a3a3a3; margin-bottom:20px; line-height:1.6; }
+.quick-ship ul { list-style:none; }
+.quick-ship li {
+  padding:8px 0;
+  font-size:14px;
+  color:#d4d4d4;
+  padding-left:24px;
+  position:relative;
+}
+.quick-ship li::before {
+  content:'';
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:8px;
+  height:8px;
+  background:#fbbf24;
+  border-radius:50%;
+}
+
+.cta-dark {
+  padding:80px 40px;
+  background:linear-gradient(135deg,#262626,#171717);
+  border-top:2px solid #fbbf24;
+  text-align:center;
+  width:100%;
+}
+.cta-dark h2 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:40px;
+  font-weight:700;
+  color:white;
+  letter-spacing:2px;
+  margin-bottom:16px;
+}
+.cta-dark p { font-size:17px; color:#a3a3a3; margin-bottom:32px; }
+.cta-dark .btn-primary { background:#fbbf24; color:#0c0c0c; }
+.cta-dark .btn-primary:hover { background:#f59e0b; color:white; }
+
+footer {
+  background:#0c0c0c;
+  color:#a3a3a3;
+  padding:50px 40px 24px;
+  border-top:1px solid #262626;
+  width:100%;
+}
+.footer-content {
+  max-width:1400px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+  margin-bottom:36px;
+}
+.footer-section h4 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:18px;
+  font-weight:600;
+  color:#fbbf24;
+  letter-spacing:1px;
+  margin-bottom:16px;
+}
+.footer-section p, .footer-section a {
+  color:#737373;
+  text-decoration:none;
+  display:block;
+  margin:8px 0;
+  font-size:14px;
+  transition:color .3s;
+}
+.footer-section a:hover { color:#fbbf24; }
+.footer-bottom {
+  text-align:center;
+  padding-top:24px;
+  border-top:1px solid #262626;
+  color:#525252;
+  font-size:13px;
+}
+
+@media (max-width:1200px) {
+  .catalog-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:768px) {
+  .header-main { padding:14px 20px; }
+  .nav-links {
+    position:fixed;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100vh;
+    background:#0c0c0c;
+    flex-direction:column;
+    padding:80px 24px 24px;
+    gap:24px;
+    transition:left .3s;
+    z-index:999;
+  }
+  .nav-links.active { left:0; }
+  .mobile-menu-toggle { display:flex; z-index:1001; }
+  .hero-dark { padding:60px 20px 50px; }
+  .hero-dark-inner { grid-template-columns:1fr; gap:40px; }
+  .hero-dark h1 { font-size:36px; }
+  .hero-dark p { font-size:15px; }
+  .hero-dark-img img { height:280px; }
+  .equipment-catalog { padding:60px 20px; }
+  .catalog-header h2 { font-size:34px; }
+  .catalog-grid { grid-template-columns:1fr; }
+  .equip-card-img { height:200px; }
+  .brands-strip { padding:40px 20px; }
+  .why-ironclad { padding:60px 20px; }
+  .why-grid-dark { grid-template-columns:1fr; }
+  .why-ironclad h2 { font-size:32px; }
+  .quick-ship { padding:40px 20px; }
+  .quick-ship-inner { grid-template-columns:1fr; gap:32px; }
+  .cta-dark { padding:60px 20px; }
+  .cta-dark h2 { font-size:32px; }
+  .footer-content { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:480px) {
+  .hero-dark h1 { font-size:28px; }
+  .footer-content { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">Ironclad Equipment</div>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#catalog">Equipment</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn-primary" href="#contact">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero-dark" id="hero">
+  <div class="hero-dark-inner">
+    <div>
+      <span class="tag">Industrial Machinery &amp; Parts</span>
+      <h1>Heavy Duty. Reliable. In Stock.</h1>
+      <p>We supply CNC machines, presses, conveyors, and industrial parts to manufacturers and plants. Sales, service, and support—one source.</p>
+      <a class="btn-primary" href="#catalog">View Catalog</a>
+    </div>
+    <div class="hero-dark-img">
+      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80" alt="Industrial equipment">
+    </div>
+  </div>
+</section>
+
+<section class="equipment-catalog" id="catalog">
+  <div class="catalog-header">
+    <h2>Equipment Categories</h2>
+    <p>Machinery, parts, and service for your floor.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="equip-card">
+      <div class="equip-card-img"></div>
+      <div class="equip-card-body">
+        <h3>CNC Machining Centers</h3>
+        <p>3–5 axis machining centers for precision parts. New and certified pre-owned.</p>
+        <ul class="equip-specs">
+          <li><span class="label">Lead time</span><span class="value">2–6 weeks</span></li>
+          <li><span class="label">Warranty</span><span class="value">1–2 years</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-card-img"></div>
+      <div class="equip-card-body">
+        <h3>Presses &amp; Stamping</h3>
+        <p>Mechanical and hydraulic presses for stamping and forming. Installation included.</p>
+        <ul class="equip-specs">
+          <li><span class="label">Tonnage</span><span class="value">50–500 ton</span></li>
+          <li><span class="label">Warranty</span><span class="value">1 year</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-card-img"></div>
+      <div class="equip-card-body">
+        <h3>Conveyors &amp; Automation</h3>
+        <p>Conveyor systems and automation for assembly and packaging lines.</p>
+        <ul class="equip-specs">
+          <li><span class="label">Custom</span><span class="value">Yes</span></li>
+          <li><span class="label">Service</span><span class="value">24/7</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-card-img"></div>
+      <div class="equip-card-body">
+        <h3>Tooling &amp; Fixtures</h3>
+        <p>Jigs, fixtures, and tooling for CNC and stamping. Design and build.</p>
+        <ul class="equip-specs">
+          <li><span class="label">Turnaround</span><span class="value">2–4 weeks</span></li>
+          <li><span class="label">Support</span><span class="value">Lifetime</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-card-img"></div>
+      <div class="equip-card-body">
+        <h3>Spare Parts &amp; Service</h3>
+        <p>OEM and aftermarket parts. Field service and preventive maintenance.</p>
+        <ul class="equip-specs">
+          <li><span class="label">Availability</span><span class="value">Same day</span></li>
+          <li><span class="label">Response</span><span class="value">&lt;24 hrs</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-card-img"></div>
+      <div class="equip-card-body">
+        <h3>Material Handling</h3>
+        <p>Forklifts, cranes, and material handling equipment. Lease or buy.</p>
+        <ul class="equip-specs">
+          <li><span class="label">Capacity</span><span class="value">1–10 ton</span></li>
+          <li><span class="label">Finance</span><span class="value">Available</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brands-strip" id="brands">
+  <div class="brands-inner">
+    <h3>Trusted Brands &amp; OEM Partners</h3>
+    <div class="brands-logos">
+      <span class="brand-pill">CNC OEM</span>
+      <span class="brand-pill">Hydraulics</span>
+      <span class="brand-pill">Conveyors</span>
+      <span class="brand-pill">Tooling</span>
+      <span class="brand-pill">Controls</span>
+    </div>
+  </div>
+</section>
+
+<section class="why-ironclad" id="why">
+  <div class="why-ironclad-inner">
+    <h2>Why Choose Ironclad</h2>
+    <div class="why-grid-dark">
+      <div class="why-card-dark">
+        <h3>In Stock &amp; Quick Ship</h3>
+        <p>Many machines and parts ship same-day or within 48 hours. We keep inventory for popular models so you can get back on the floor fast.</p>
+      </div>
+      <div class="why-card-dark">
+        <h3>Sales, Service &amp; Parts</h3>
+        <p>One source for equipment, installation, preventive maintenance, and spare parts. Field service and 24/7 support for critical downtime.</p>
+      </div>
+      <div class="why-card-dark">
+        <h3>Finance &amp; Trade-In</h3>
+        <p>Lease or finance options on new and certified pre-owned equipment. We also buy and trade in used machinery to simplify your upgrade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quick-ship">
+  <div class="quick-ship-inner">
+    <div>
+      <h3>Same-Day &amp; Next-Day Options</h3>
+      <p>Need parts or a machine fast? We offer same-day and next-day shipping on in-stock items. Call or email with your part number or equipment needs.</p>
+      <ul>
+        <li>Same-day ship on select parts (order by 2 PM)</li>
+        <li>Next-day delivery on in-stock machinery in most regions</li>
+        <li>Expedited freight and white-glove delivery available</li>
+      </ul>
+    </div>
+    <div>
+      <h3>24/7 Support</h3>
+      <p>Our support team is available around the clock for emergencies. Get parts lists, technical specs, and service dispatch when you need it.</p>
+      <ul>
+        <li>24/7 phone and email for critical downtime</li>
+        <li>Field service and on-site repair scheduling</li>
+        <li>OEM and aftermarket parts—we source what you need</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-dark" id="contact">
+  <h2>Get a Quote</h2>
+  <p>Tell us your equipment needs—we'll respond with specs, availability, and pricing.</p>
+  <a class="btn-primary" href="mailto:sales@ironcladequipment.com">Contact Sales</a>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Ironclad Equipment</h4>
+      <p>Industrial machinery and parts. Heavy duty. Reliable. In stock.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Categories</h4>
+      <a href="#catalog">CNC Machining</a>
+      <a href="#catalog">Presses</a>
+      <a href="#catalog">Conveyors</a>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="#contact">Get Quote</a>
+      <a href="#brands">Brands</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>sales@ironcladequipment.com</p>
+      <p>(555) 456-7890</p>
+      <p>300 Equipment Way, Industrial Park</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Ironclad Equipment. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var toggle = document.getElementById('mobileMenuToggle');
+  var nav = document.getElementById('navLinks');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function() {
+      toggle.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        toggle.classList.remove('active');
+        nav.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>
